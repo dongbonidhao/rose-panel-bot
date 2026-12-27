@@ -26,7 +26,7 @@ jobs:
         run: npm run build
 
       - name: Pack deploy files
-        run: tar -czf rose-deploy.tar.gz dist src wrangler.toml
+        run: tar -czf rose-deploy.tar.gz dist src web wrangler.toml
 
       - name: Upload deploy files
         uses: actions/upload-artifact@v4
