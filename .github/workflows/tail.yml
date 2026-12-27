@@ -22,4 +22,13 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: timeout 60 wrangler tail rose-panel-bot --format pretty || true
+        run: |
+          timeout 45 wrangler tail rose-panel-bot --format pretty &
+          TAIL_PID=$!
+          sleep 8
+          echo "--- curl /health ---"
+          curl -sS -i --max-time 15 https://rose-panel-bot.nibobohdhgf.workers.dev/health || true
+          echo
+          echo "--- curl / ---"
+          curl -sS -I --max-time 15 https://rose-panel-bot.nibobohdhgf.workers.dev/ || true
+          wait $TAIL_PID || true
